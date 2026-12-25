@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADHA TRENDS & CO. | Fashion Store</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  color-scheme:light;
+  --ink:#24221f;
+  --muted:#77716a;
+  --accent:#a66648;
+  --paper:#fbf9f6;
+  --line:#e9e3dc;
+  --serif:Georgia,"Times New Roman",serif;
+}
+html { scroll-behavior:smooth; }
+body {
+  font-family:Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+button, input { font:inherit; }
+button, a { -webkit-tap-highlight-color:transparent; }
+.announcement {
+  padding:9px 16px;
+  background:var(--ink);
+  color:#fff;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  min-height:78px;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  background:rgba(251,249,246,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.logo {
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:.4px;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.logo span { color:var(--accent); }
+nav { display:flex; gap:28px; }
+nav a {
+  color:var(--ink);
+  font-size:13px;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+nav a:hover, nav a:focus-visible { color:var(--accent); }
+.cart-btn, .btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:13px 20px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--ink);
+  color:#fff;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.1px;
+  text-decoration:none;
+  text-transform:uppercase;
+  transition:background .2s ease,color .2s ease;
+}
+.cart-btn:hover, .btn:hover { background:var(--accent); border-color:var(--accent); }
+.hero {
+  min-height:550px;
+  padding:70px 9%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:7%;
+  background:#eee6dc;
+}
+.hero-content { max-width:510px; }
+.eyebrow {
+  margin-bottom:20px;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.hero .eyebrow, .about .eyebrow { max-width:none; margin:0 0 20px; color:var(--accent); font-size:11px; line-height:1.4; }
+.hero h1 {
+  margin-bottom:22px;
+  font-family:var(--serif);
+  font-size:clamp(48px,6vw,76px);
+  font-weight:normal;
+  line-height:1.03;
+}
+.hero p {
+  max-width:430px;
+  margin-bottom:30px;
+  color:#625c55;
+  font-size:15px;
+  line-height:1.8;
+}
+.hero-image {
+  min-height:400px;
+  background:#d8c8b7 url("images/hero-fashion.jpg") center 38%/cover no-repeat;
+}
+.section { padding:82px 7%; }
+.section-heading { margin-bottom:36px; text-align:center; }
+.section h2, .about h2 {
+  margin-bottom:12px;
+  font-family:var(--serif);
+  font-size:clamp(32px,4vw,44px);
+  font-weight:normal;
+}
+.subtitle { color:var(--muted); font-size:14px; }
+.search {
+  display:block;
+  width:min(100%,420px);
+  margin:0 auto 22px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  outline:none;
+  background:#fff;
+}
+.search:focus { border-color:var(--accent); box-shadow:0 0 0 2px #a6664820; }
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:34px;
+}
+.filters button {
+  padding:10px 17px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  background:transparent;
+  color:var(--ink);
+  cursor:pointer;
+  font-size:12px;
+  transition:all .2s ease;
+}
+.filters button.active, .filters button:hover { border-color:var(--ink); background:var(--ink); color:#fff; }
+.products { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 18px; }
+.product { min-width:0; background:#fff; }
+.product img {
+  display:block;
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  background:#eee9e3;
+}
+.product-info { padding:15px 2px 0; }
+.product-info h3 { margin-bottom:7px; font-family:var(--serif); font-size:18px; font-weight:normal; }
+.product-info p:not(.price) { color:var(--muted); font-size:12px; }
+.price { margin:10px 0 13px; color:var(--accent); font-size:14px; font-weight:bold; }
+.product-info button { width:100%; }
+.about {
+  padding:78px 12%;
+  background:#eee6dc;
+  text-align:center;
+}
+.about p {
+  max-width:660px;
+  margin:0 auto;
+  color:#625c55;
+  font-size:15px;
+  line-height:1.9;
+}
+.contact { padding-top:65px; padding-bottom:65px; text-align:center; }
+.contact a { color:var(--accent); text-decoration:none; }
+footer {
+  padding:38px 7%;
+  background:var(--ink);
+  color:#fff;
+  text-align:center;
+  line-height:2;
+}
+footer p { color:#c7c0b9; font-size:13px; }
+.cart-panel {
+  display:none;
+  position:fixed;
+  z-index:20;
+  top:0;
+  right:0;
+  width:min(420px,100%);
+  height:100vh;
+  padding:27px;
+  overflow:auto;
+  background:var(--paper);
+  box-shadow:-8px 0 30px #0002;
+}
+.cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; }
+.cart-header h2 { font-family:var(--serif); font-size:26px; font-weight:normal; }
+.cart-item { display:flex; justify-content:space-between; gap:12px; padding:15px 0; border-bottom:1px solid var(--line); }
+.cart-item button { margin:9px 5px 0 0; padding:5px 9px; border:1px solid var(--line); background:white; cursor:pointer; }
+.cart-total { margin:25px 0; font-size:20px; font-weight:bold; }
+.close { border:0; background:transparent; color:var(--ink); cursor:pointer; font-size:28px; }
+.empty { margin:20px 0; color:var(--muted); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:900px) {
+  header { padding-right:4%; padding-left:4%; gap:14px; }
+  nav { gap:15px; }
+  .hero { padding:60px 6%; gap:5%; }
+  .hero-image { min-height:350px; }
+  .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 18px; }
+}
+@media(max-width:600px) {
+  .announcement { font-size:9px; }
+  header { min-height:66px; padding:12px 4%; flex-wrap:wrap; }
+  .logo { font-size:16px; }
+  nav { order:3; width:100%; justify-content:center; gap:0; }
+  nav a { padding:7px 10px 2px; font-size:12px; }
+  .cart-btn { padding:10px 12px; font-size:10px; }
+  .hero { grid-template-columns:1fr; gap:28px; padding:48px 7%; }
+  .hero h1 { font-size:52px; }
+  .hero-image { min-height:300px; }
+  .section { padding:60px 5%; }
+  .product img { height:220px; }
+  .product-info h3 { font-size:16px; }
+  .about { padding:60px 7%; }
+}
+@media(max-width:380px) {
+  .products { gap:24px 12px; }
+  .product img { height:180px; }
+  .product-info { font-size:13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">Complimentary delivery on orders over ₹1,999</div>
+<header>
+  <a class="logo" href="#home">RADHA <span>TRENDS & CO.</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="cart-btn" onclick="openCart()" aria-label="Open shopping cart">
+    Bag (<span id="cartCount">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">The new season edit</p>
+    <h1>Style that<br>speaks.</h1>
+    <p>
+      Thoughtful pieces for every day and every occasion.
+      Find your new favourites at RADHA TRENDS & CO.
+    </p>
+    <a href="#shop">
+      <span class="btn">Discover the collection</span>
+    </a>
+  </div>
+  <div class="hero-image" role="img" aria-label="Friends wearing contemporary fashion"></div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-heading">
+    <p class="eyebrow">Curated for you</p>
+    <h2>The collection</h2>
+    <p class="subtitle">Easy-to-love pieces, made for your everyday.</p>
+  </div>
+
+  <input class="search" id="search"
+    type="search"
+    aria-label="Search products"
+    placeholder="Search clothing..."
+    oninput="renderProducts()">
+
+  <div class="filters">
+    <button class="active" onclick="filterProducts('All',this)">All</button>
+    <button onclick="filterProducts('Women',this)">Women</button>
+    <button onclick="filterProducts('Men',this)">Men</button>
+    <button onclick="filterProducts('Accessories',this)">Accessories</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <p class="eyebrow">Our point of view</p>
+  <h2>Wear what feels like you.</h2>
+  <p>
+    We believe fashion is more than clothing.
+    It is a way to express your personality.
+    Explore stylish collections designed for
+    everyday comfort and special occasions.
+  </p>
+</section>
+
+<section class="section contact" id="contact">
+  <p class="eyebrow">We’re here to help</p>
+  <h2>Let’s talk style.</h2>
+  <p class="subtitle">
+    Email: <a href="mailto:support@radhatrends.example">support@radhatrends.example</a>
+  </p>
+</section>
+
+<footer>
+  <h3>RADHA TRENDS & CO.</h3>
+  <p>Fashion | Style | Confidence</p>
+  <p>© 2026 RADHA TRENDS & CO. All rights reserved.</p>
+</footer>
+
+<!-- Shopping cart -->
+<div class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="cart-header">
+    <h2 id="cartTitle">Your bag</h2>
+    <button class="close" onclick="closeCart()" aria-label="Close shopping cart">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+  <div class="cart-total" id="cartTotal">Total: ₹0</div>
+  <button class="btn" style="width:100%"
+    onclick="checkout()">Proceed to Checkout</button>
+</div>
+
+<script>
+const products = [
+  {
+    id:1, name:"Floral Summer Dress", category:"Women",
+    price:899,
+    image:"images/summer-dress.jpg"
+  },
+  {
+    id:2, name:"Elegant Women's Outfit", category:"Women",
+    price:1299,
+    image:"images/women-fashion.jpg"
+  },
+  {
+    id:3, name:"Classic Men's Shirt", category:"Men",
+    price:799,
+    image:"images/mens-shirt.jpg"
+  },
+  {
+    id:4, name:"Men's Casual Fashion", category:"Men",
+    price:1099,
+    image:"images/mens-casual.jpg"
+  },
+  {
+    id:5, name:"Women's Casual Top", category:"Women",
+    price:599,
+    image:"images/womens-top.jpg"
+  },
+  {
+    id:6, name:"Premium Sunglasses", category:"Accessories",
+    price:499,
+    image:"images/sunglasses.jpg"
+  },
+  {
+    id:7, name:"Fashion Handbag", category:"Accessories",
+    price:999,
+    image:"images/handbag.jpg"
+  },
+  {
+    id:8, name:"Men's Denim Style", category:"Men",
+    price:1499,
+    image:"images/mens-denim.jpg"
+  }
+];
+
+let selectedCategory = "All";
+let cart = [];
+
+function renderProducts() {
+  const search = document.getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = products.filter(p =>
+    (selectedCategory === "All" ||
+     p.category === selectedCategory) &&
+    p.name.toLowerCase().includes(search)
+  );
+
+  document.getElementById("products").innerHTML =
+    filtered.map(p => `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async"
+          onerror="this.onerror=null;this.src='images/women-fashion.jpg'">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.category}</p>
+          <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+          <button class="btn" onclick="addToCart(${p.id})">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    `).join("") || "<p>No products found.</p>";
+}
+
+function filterProducts(category, button) {
+  selectedCategory = category;
+  document.querySelectorAll(".filters button")
+    .forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts();
+}
+
+function addToCart(id) {
+  const item = cart.find(p => p.id === id);
+  if(item) item.quantity++;
+  else cart.push({
+    ...products.find(p => p.id === id),
+    quantity:1
+  });
+  updateCart();
+  openCart();
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(p => p.id === id);
+  if(!item) return;
+  item.quantity += change;
+  if(item.quantity <= 0)
+    cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,p) => sum + p.quantity,0);
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length ? cart.map(p => `
+      <div class="cart-item">
+        <div>
+          <strong>${p.name}</strong>
+          <p>₹${p.price} × ${p.quantity}</p>
+          <button onclick="changeQuantity(${p.id},-1)">−</button>
+          <button onclick="changeQuantity(${p.id},1)">+</button>
+          <button onclick="removeItem(${p.id})">Remove</button>
+        </div>
+      </div>
+    `).join("") :
+    '<p class="empty">Your cart is empty.</p>';
+
+  const total = cart.reduce(
+    (sum,p) => sum + p.price*p.quantity,0
+  );
+  document.getElementById("cartTotal").textContent =
+    "Total: ₹" + total.toLocaleString("en-IN");
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cartPanel").style.display = "block";
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").style.display = "none";
+}
+
+function checkout() {
+  if(cart.length === 0) {
+    alert("Your shopping cart is empty!");
+    return;
+  }
+  alert(
+    "Demo checkout only! Your order total is ₹" +
+    cart.reduce((s,p)=>s+p.price*p.quantity,0) +
+    ". No payment has been processed."
+  );
+}
+
+renderProducts();
+updateCart();
+</script>
+
+</body>
+</html>
